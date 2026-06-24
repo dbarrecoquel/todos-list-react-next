@@ -1,5 +1,5 @@
 "use client";
-import { createContext, useContext, useState, ReactNode } from "react";
+import { createContext, useContext, useState,useEffect, ReactNode } from "react";
 import { Item } from "@/models/item.model";
 
 const INITIAL_TODOS: Item[] = [
@@ -10,12 +10,11 @@ const INITIAL_TODOS: Item[] = [
 
 interface TodoContextType {
     todos : Item[];
-    selectedTodo : Item | null;
-    selectTodo : (todo : Item | null) => void;
     addTodo : (name : string, description : string) => void;
     deleteTodo : (id : number) => void;
+    getTodoById: (id : number) => Item | undefined;
 }
-
+const STORAGE_KEY = "todos";
 /**
  * Plutôt que de faire remonter l'état avec des props, tout l'état (todos, selectedTodo) vit dans un Context. Chaque composant consomme ce dont il a besoin via useTodo() 
  */
@@ -24,25 +23,31 @@ const TodoContext = createContext<TodoContextType | null>(null);
 
 export function TodoProvider({children} : {children : ReactNode}){
     const [todos, setTodos] = useState<Item[]>(INITIAL_TODOS);
-    const [selectedTodo, setSelectedTodo] = useState<Item | null>(null);
+      // Hydrate depuis localStorage au montage
+    useEffect(() => {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        setTodos(stored ? JSON.parse(stored) : INITIAL_TODOS);
+    }, []);
+     
+    function save(next: Item[]) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+        setTodos(next);
+    }
 
-    function selectTodo(todo : Item | null){
-        setSelectedTodo(todo);
+    function addTodo(name: string, description: string) {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        const current: Item[] = stored ? JSON.parse(stored) : [];
+        save([...current, { id: Date.now(), name, description }]);
     }
-    function addTodo(name : string, description: string){
-        const newTodo: Item = {
-            id : Date.now(),
-            name,
-            description
-        }
-        setTodos((prev)=> [...prev, newTodo]);
-    }
+
     function deleteTodo(id : number){
         setTodos((prev) => prev.filter((t) => t.id !== id));
-        if (selectedTodo?.id === id) setSelectedTodo(null);
+    }
+    function getTodoById(id : number){
+        return todos.find(t => t.id === id);
     }
       return (
-        <TodoContext.Provider value={{ todos, selectedTodo, selectTodo, addTodo, deleteTodo }}>
+        <TodoContext.Provider value={{ todos, getTodoById, addTodo, deleteTodo }}>
         {children}
         </TodoContext.Provider>
     );

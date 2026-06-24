@@ -2,21 +2,18 @@
 
 import { Item } from "@/models/item.model";
 import { useTodo } from "@/context/todo.context";
-
+import Link from 'next/link';
 export function TodoListItem({ item }: { item: Item }) {
-  const { selectedTodo, selectTodo, deleteTodo } = useTodo();
-  const isSelected = selectedTodo?.id === item.id;
-
+  const {  deleteTodo } = useTodo();
+  
   return (
-    <li
-      onClick={() => selectTodo(isSelected ? null : item)}
-      className={`todo-item ${isSelected ? "selected" : ""}`}
-    >
-      <span className="todo-name">{item.name}</span>
+    <li className="todo-item">
+       <Link href={`/todos/${item.id}`} className="todo-link">
+            <span className="todo-name">{item.name}</span>
+        </Link>
       <button
         className="delete-btn"
-        onClick={(e) => {
-          e.stopPropagation();
+        onClick={() => {
           deleteTodo(item.id);
         }}
         aria-label={`Supprimer "${item.name}"`}

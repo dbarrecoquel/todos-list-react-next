@@ -15,7 +15,7 @@ body {
 
 /* Layout */
 .app-layout {
-  max-width: 900px;
+  max-width: 700px;
   margin: 0 auto;
   padding: 2rem 1rem;
 }
@@ -27,16 +27,10 @@ body {
   color: #111;
 }
 
-.content-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+.home-grid {
+  display: flex;
+  flex-direction: column;
   gap: 1.5rem;
-}
-
-@media (max-width: 640px) {
-  .content-grid {
-    grid-template-columns: 1fr;
-  }
 }
 
 /* Todo list */
@@ -45,49 +39,65 @@ body {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 0;
 }
 
 .todo-item {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 0.75rem 1rem;
   background: #fff;
   border: 1px solid #e5e5e2;
   border-radius: 10px;
-  cursor: pointer;
-  transition: border-color 0.15s, background 0.15s;
+  overflow: hidden;
+  transition: border-color 0.15s;
 }
 
 .todo-item:hover {
   border-color: #c5c5c0;
-  background: #fafafa;
 }
 
-.todo-item.selected {
-  border-color: #4f46e5;
-  background: #eef2ff;
+.todo-link {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  text-decoration: none;
+  color: inherit;
+  gap: 0.5rem;
+}
+
+.todo-link:hover .todo-name {
+  color: #4f46e5;
+}
+
+.todo-link:hover .todo-arrow {
+  color: #4f46e5;
+  transform: translateX(3px);
 }
 
 .todo-name {
   font-size: 0.95rem;
   font-weight: 500;
   color: #222;
+  transition: color 0.15s;
 }
 
-.todo-item.selected .todo-name {
-  color: #4f46e5;
+.todo-arrow {
+  font-size: 0.9rem;
+  color: #bbb;
+  transition: color 0.15s, transform 0.15s;
 }
 
 .delete-btn {
   background: none;
   border: none;
+  border-left: 1px solid #e5e5e2;
   cursor: pointer;
   font-size: 0.8rem;
   color: #aaa;
-  padding: 4px 6px;
-  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  height: 100%;
   transition: background 0.15s, color 0.15s;
   line-height: 1;
 }
@@ -101,43 +111,77 @@ body {
   font-size: 0.9rem;
   color: #888;
   padding: 1rem 0;
+}
+
+/* Detail page */
+.back-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.88rem;
+  color: #666;
+  padding: 0;
   margin-bottom: 1.5rem;
-}
-
-/* Detail panel */
-.detail-panel {
-  background: #fff;
-  border: 1px solid #e5e5e2;
-  border-radius: 12px;
-  padding: 1.5rem;
-  min-height: 180px;
-}
-
-.detail-panel.empty {
   display: flex;
   align-items: center;
-  justify-content: center;
-  color: #aaa;
-  font-size: 0.9rem;
+  gap: 4px;
+  transition: color 0.15s;
 }
 
-.detail-title {
-  font-size: 1.15rem;
-  font-weight: 600;
-  color: #111;
-  margin-bottom: 0.25rem;
+.back-btn:hover {
+  color: #4f46e5;
+}
+
+.detail-card {
+  background: #fff;
+  border: 1px solid #e5e5e2;
+  border-radius: 14px;
+  padding: 2rem;
 }
 
 .detail-id {
   font-size: 0.78rem;
   color: #aaa;
+  margin-bottom: 0.4rem;
+}
+
+.detail-title {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #111;
   margin-bottom: 1rem;
 }
 
 .detail-description {
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   color: #555;
-  line-height: 1.6;
+  line-height: 1.7;
+  border-top: 1px solid #f0f0ee;
+  padding-top: 1rem;
+}
+
+.detail-actions {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid #f0f0ee;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.danger-btn {
+  padding: 0.55rem 1rem;
+  background: none;
+  color: #dc2626;
+  border: 1px solid #fca5a5;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.danger-btn:hover {
+  background: #fee2e2;
+  border-color: #dc2626;
 }
 
 /* Add form */
