@@ -254,3 +254,45 @@ body {
 .submit-btn:hover {
   background: #4338ca;
 }
+
+/* Edit section */
+.edit-section {
+  margin-top: 1.5rem;
+}
+
+.form-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.cancel-btn {
+  padding: 0.6rem 1rem;
+  background: none;
+  color: #666;
+  border: 1px solid #e0e0dc;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.cancel-btn:hover {
+  background: #f5f5f3;
+}
+
+.edit-btn {
+  padding: 0.55rem 1rem;
+  background: none;
+  color: #4f46e5;
+  border: 1px solid #c7d2fe;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.edit-btn:hover {
+  background: #eef2ff;
+  border-color: #4f46e5;
+}
